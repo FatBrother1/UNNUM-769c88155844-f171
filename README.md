@@ -3,12 +3,14 @@
 将 [AwesomeHyper/UNNUM-769c88155844](https://github.com/AwesomeHyper/UNNUM-769c88155844) 的
 `tools/fast769c.c`（合成事件 `long[]` 栈字段 32 位长度回绕 → 跨页越界写 → PTE 页劫持 →
 SELinux permissive/root → KernelSU）移植到 **HONOR Magic7 Pro PTP-AN70** /
-`6.6.118-android15-8-gf17133276a57-abogki518694926-4k`，并集成进多链路像素风 App **ExprStr v4.0**。
+`6.6.118-android15-8-gf17133276a57-abogki518694926-4k`，并集成进多链路像素风 App **ExprStr v4.1**。
 
 English summary: clean-room port of the UNNUM-769c synthetic-event stack-field 32-bit length-wrap
 OOB write chain to HONOR PTP-AN70 f171 (kernel 6.6.118, 4 KiB pages). Shell-domain (uid 2000,
 `u:r:shell:s0`, SELinux Enforcing) full chain loading KernelSU 3.3.2 via ko_patch + init_module
-verified on a clean boot in ~0.6 s (596 ms successful segment; 648 ms including one automatic re-exec).
+verified on a clean boot in ~0.65 s (v4.0: 596 ms successful segment; 648 ms including one automatic
+re-exec). v4.1 optimizes the gate/oracle: measured 73–109 ms successful segment on a live boot
+(KernelSU EEXIST path); clean-boot estimate ~0.35–0.4 s pending reboot re-measurement.
 
 > **真机实测通过（2026-12-30，干净 boot `e4937b8a-56f9-414e-8847-9d7c54adb62a`）**：
 > Shizuku Shell 域（`u:r:shell:s0`，uid 2000，Enforcing，无 root）运行完整链路 —
@@ -21,6 +23,16 @@ verified on a clean boot in ~0.6 s (596 ms successful segment; 648 ms including 
 > `/proc/modules` 中 `kernelsu`/`ksuhook` Live；管理器 `me.weishu.kernelsu` 持有 `[ksu_driver]` fd。
 > 日志见 `port/evidence/cleanboot_full.log`、`cleanboot_oracle.log`、`cleanboot_postroot.txt`。
 > 另在已有 root 的 boot 上完成 `NOLOAD=1` 20/20 连续成功（31–55 ms，全部 `attempt=0`）。
+>
+> **v4.1 优化（2026-12-30）**：kopatch 改用精简 `syms_min.txt`（242 符号，输出 KO 哈希与全量
+> syms 完全一致，~21 ms → 3–6 ms）；目标同大小时跳过 5.4 MB ksud 复制；已安装时跳过
+> `ksud install`；写入 `.feature_config` 后用单次 `ksud feature load` 代替 4 次 `feature set`；
+> 管理器未运行时跳过 `force-stop`，去掉 `resolve-activity` 并按固定组件启动；管理器启动移到
+> tracefs 清理之后，避免 App 启动负载拖慢 `synchronize_rcu_tasks_trace`；oracle 默认
+> `SPRAY_N=4096, SPRAY_B=256`（live 采样 20/20 首轮 attempt0 命中）。当前 live boot
+> （KernelSU 已加载、EEXIST 分支）完整链路成功段 **73–109 ms**（`port/evidence/opt_live_1..3.log`）；
+> `init_module` 自身的 266 ms 为模块初始化固定开销，干净 boot 成功段估算约 **0.35–0.4 s**
+> （需重启后实测确认）。
 
 仅适配上述 f171 内核，设备须为本人所有并已备份。
 
@@ -32,29 +44,29 @@ verified on a clean boot in ~0.6 s (596 ms successful segment; 648 ms including 
 | `port/src/calib_f171.c` | 安全校准：6.6 `trace_marker` 截断/事件尺寸、synth/hist 解析器、uhid kmalloc 泄漏（req=9264/alloc=16384） |
 | `port/src/pm_f171.c` | `/proc/self/pagemap` 零页 PFN 校验工具（验证 `PA_BASE`） |
 | `port/src/drop_uid.c` | 真机测试辅助：root 降权到 uid 2000 且清空 capabilities，保留 uhid/readtracefs 组 |
-| `port/out/` | 预编译 aarch64 二进制：`fast769c_f171`（39,544 B，sha256 `cadbaa26…`）等 |
-| `port/bundle/` | KernelSU v3.3.2 official332 bundle（`manager.ko` `ksud` `ksuhook.ko` `kopatch` `syms.txt` `meta`） |
+| `port/out/` | 预编译 aarch64 二进制：`fast769c_f171`（43,440 B，sha256 `69db7e8b…`）等 |
+| `port/bundle/` | KernelSU v3.3.2 official332 bundle（`manager.ko` `ksud` `ksuhook.ko` `kopatch` `syms.txt` `syms_min.txt` `meta`） |
 | `port/scripts/run_shell.sh` | Shell 域一键运行脚本（复制到 `/data/local/tmp/unnumf171` 并运行） |
 | `port/Makefile` | 设备上 `make` 构建全部二进制（自动 `patchelf --remove-rpath`） |
 | `port/README.zh-CN.md` | 详细适配文档、常量复核、验证证据与限制 |
 | `port/evidence/` | 真机日志（`cleanboot_*`、`final_batch/`、`gate_init_only.log`、`reexec_test.log` 等） |
-| `apk/` | 集成本链路的 **ExprStr v4.0** 源码（5 条可选链路，PixelUI 像素风界面，无 Gradle 构建） |
+| `apk/` | 集成本链路的 **ExprStr v4.1** 源码（5 条可选链路，PixelUI 像素风界面，无 Gradle 构建） |
 
 ## 快速开始
 
-### 方式 A：APK（ExprStr v4.0，推荐）
+### 方式 A：APK（ExprStr v4.1，推荐）
 
-1. 下载 Release 中的 `ExprStr-f171-v4.0.apk`（9,837,465 B，sha256
-   `f8b719c93863492405b4be2a3bc57fd4a2c163485882712282282a5ab0044fa0`，
-   `com.fatbrother1.exprstr`，versionCode 6 / versionName 4.0）。
+1. 下载 Release 中的 `ExprStr-f171-v4.1.apk`（9,841,662 B，sha256
+   `5830625c73b22d0572af3f0c8b58ad6db51a5e79a4dc21b8892c1528aabc4048`，
+   `com.fatbrother1.exprstr`，versionCode 7 / versionName 4.1）。
 2. 先**重启手机**（保证干净 boot，当前 boot 未加载过 KernelSU），启动 **Shizuku** 服务并授权。
 3. 打开 App →「选择提权链路」→ 选 **UNNUM-769c · 合成事件 OOB** →「一键提权」。
 4. 成功后弹窗显示路线与耗时，可点「打开管理器」；验证：
    `/system/bin/su -c 'id; cat /sys/fs/selinux/enforce'` → `uid=0(root)` 与 `1`。
 5. 当前 boot 已加载过 KernelSU 时脚本会以退出码 9 停止并提示重启；重启即恢复原状。
 
-ExprStr v4.0 共 5 条可选链路：DirtyWrap（CVE-2026-145930，免 Shizuku）、expr_str、
-CVE-2026-97935、CVE-2026-99235、UNNUM-769c。本仓库 `apk/` 为完整 v4.0 工程，38 上
+ExprStr v4.1 共 5 条可选链路：DirtyWrap（CVE-2026-145930，免 Shizuku）、expr_str、
+CVE-2026-97935、CVE-2026-99235、UNNUM-769c。本仓库 `apk/` 为完整 v4.1 工程，38 上
 `./build.sh` 可重建（需 Android SDK 36 + NDK + JDK 17+）。
 
 ### 方式 B：独立 Shell 脚本（无 APK）
@@ -125,11 +137,13 @@ sh port/scripts/run_shell.sh
 | 已有 root boot，`NOLOAD=1` | 20/20 成功（`attempt=0`，31–55 ms）；强制 miss re-exec 测试 PASS |
 | `GATE_INIT_ONLY=1`（live root） | PASS：kopatch 387,983 B `PATCHED=242 MISSING=0`，`init_module` EEXIST 分支被正确接受 |
 | 收尾 | `enforce=1`、`tracing_on=0`、`buffer_size_kb=1410`、trigger/synthetic 仅厂商项、无残留进程 |
+| **v4.1 优化后 live boot**（EEXIST 分支，管理器已停止） | PASS 3/3：成功段 73–109 ms（oracle 20–30 ms、kopatch 3.4–5.7 ms、feature load/stage 6–13 ms、cleanup 7–17 ms、启动管理器 20–30 ms）；`port/evidence/opt_live_1..3.log` |
+| v4.1 干净 boot 复测 | 待重启确认（`init_module` 266 ms 固定开销，按分段估算成功段约 0.35–0.4 s） |
 
 ## 构建
 
 - 独立链：在设备上用 clang（`make`，生成 `port/out/*`）或任意 aarch64 Android 工具链交叉编译。
-- APK：在 Linux（Android SDK 36 + NDK + JDK 17+）执行 `cd apk && ./build.sh` → `dist/ExprStr-f171-v4.0.apk`。
+- APK：在 Linux（Android SDK 36 + NDK + JDK 17+）执行 `cd apk && ./build.sh` → `dist/ExprStr-f171-v4.1.apk`。
 
 ## 限制与声明
 

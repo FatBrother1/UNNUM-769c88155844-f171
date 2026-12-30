@@ -10,11 +10,12 @@ SELinux Enforcing，Shell uid 2000 无 root）。
 | 项 | 结果 |
 |---|---|
 | uid 2000 零能力（CapEff=0）+ Enforcing，`NOLOAD=1` 全链（boot `6b418e41`，已有 root 环境） | **PASS**：最终构建 20/20 成功（全部 `attempt=0`，总耗时约 **31–55 ms**）；此前 8/8 + 3/3 成功；强制 CPU0 连续 miss 的 re-exec 测试通过（初次 miss 清理后自动重跑命中，`fail_count=0`） |
-| 覆盖步骤 | uhid kmalloc 泄漏 → 合成事件/hist → 缩环 + 8 线程 PTE 喷射（2048×8）→ grow/spray_b → oracle 命中与轮转 → T=4048 跨页写（`write_round_exact`）→ 扫描 `selinux_state`（`w=0x1010101`）→ 四个 LSM 钩子槽校验（boot 1 `slide=0x286e800000`，干净 boot `slide=0x1dbfa00000`，均运行时推导）→ 改钩子 + `enforcing=0` + `capset` + `setresuid(0)`（`uid=0`，`CapEff=0`）→ 恢复钩子 → 修复轮 + `mprotect` 回读为 0 → tracefs 清理 → `enforcing=1` |
+| 覆盖步骤 | uhid kmalloc 泄漏 → 合成事件/hist → 缩环 + 8 线程 PTE 喷射（2048×8；优化后默认 4096×8）→ grow/spray_b → oracle 命中与轮转 → T=4048 跨页写（`write_round_exact`）→ 扫描 `selinux_state`（`w=0x1010101`）→ 四个 LSM 钩子槽校验（boot 1 `slide=0x286e800000`，干净 boot `slide=0x1dbfa00000`，均运行时推导）→ 改钩子 + `enforcing=0` + `capset` + `setresuid(0)`（`uid=0`，`CapEff=0`）→ 恢复钩子 → 修复轮 + `mprotect` 回读为 0 → tracefs 清理 → `enforcing=1` |
 | 门控前半段 `GATE_INIT_ONLY=1`（live-root boot） | **PASS**：`kopatch` exit=0，输出 387983 B（`PATCHED=242 MISSING=0 FALLBACK=0`）；`init_module(manager_patched.ko, "allow_shell=1")` 返回 `rc=-1 errno=17 (EEXIST)` 且 `live=1`，被正确接受；随后恢复/修复/清理全部 `fail_count=0` |
 | **干净 boot 完整链路**（`u:r:shell:s0` uid 2000 Enforcing 无 root，Shizuku Shell） | **PASS**：`ORACLE_ONLY` 先通过（自动 re-exec 2 次后命中，清理干净）；随后完整链路第一次内部 12 次重试 miss → 自动 re-exec 1/3 → 命中（`probe=2 attempt=5`）→ 写轮/扫描/钩子校验（`slide=0x1dbfa00000`）→ `kopatch exit=0` 387983 B `PATCHED=242 MISSING=0` → **`init_module rc=0 errno=0 live=1`（316.8 ms，真正加载 kernelsu）** → **`ksuhook init_module rc=0 live=1`** → `stage ksud label_rc=0` → `ksud install`/features/启动管理器 → 恢复钩子/修复/清理/`enforcing=1`，`RESULT fail_count=0`（重跑成功段 596 ms；含首次 miss+清理约 648 ms） |
 | 干净 boot 加载后校验 | `/system/bin/su -c id` → `uid=0(root) u:r:ksu:s0`、Enforcing、`CapEff=0x1ffffffffff`；`/proc/modules` `kernelsu`/`ksuhook` Live；`/data/adb/ksud` `ksud 3.3.2 (uapi: 7)`、`u:object_r:ksu_file:s0`、`ksu/bin/{su,ksud}` 符号链接；features `su_compat=1 kernel_umount=1 selinux_hide=0 adb_root=0`；管理器 `me.weishu.kernelsu` 运行（PID 16934，持有 `[ksu_driver]` fd）；`tracing error_log=0`、dmesg 无 Bad page/oops/BUG/panic |
 | 收尾设备状态 | `enforce=1`、`tracing_on=0`、`buffer_size_kb=1410`、`rss_stat/trigger` 仅标题、`synthetic_events` 仅厂商项、无残留 keeper 进程、`/data/local/tmp/unnumf171` 已清理 |
+| **门控/oracle 优化后（2026-12-30）** | live boot（已有 KernelSU，`init_module` EEXIST 分支、管理器已停止）连续 3 次成功：成功段 **73–109 ms**（oracle 20–30 ms、kopatch 3.4–5.7 ms、feature load/stage ~6–13 ms、cleanup 7–17 ms、启动管理器 ~20–30 ms）。干净 boot 的 `init_module` 266 ms 为模块本身开销；按分段估算优化后干净 boot 成功段约 **0.35–0.4 s**（需重启后实测确认）。 |
 
 ## f171 适配差异（相对原版 fast769c）
 
@@ -26,7 +27,9 @@ SELinux Enforcing，Shell uid 2000 无 root）。
    见 `evidence/cpu_sweep/`）；oracle 重试上限从 6 提到 12，重试时在 shrink 与 grow 之间额外
    做一次 `spray_one_cpu` 消耗释放的环页；12 次重试仍偶发 miss（约 1/15），因此加入进程内
    **自动 re-exec**（最多 3 次）：miss 时先完整清理 tracefs/释放 keeper，再 `execv("/proc/self/exe")`
-   重来（`UNNUM_REEXEC` 计数）；最终版本 20/20 一次成功。
+   重来（`UNNUM_REEXEC` 计数）；最终版本 20/20 一次成功。后续参数扫描把默认值调为
+   **SPRAY_N=4096、SPRAY_B=256**（20/20 首轮 attempt0 命中，见 `evidence/opt_live_*.log`），并支持
+   环境变量覆盖：`UNNUM_TCPU`、`UNNUM_SPRAY_N`、`UNNUM_SPRAY_B`、`UNNUM_RETRIES`。
 3. **物理常量（仅此内核/此 boot 有效）**：
    - `PA_BASE = 0xa8000000`（`_text` 物理基址）
    - 钩子页：link `_text + 0x1699000`（`capability_hooks` / `selinux_hooks`）
@@ -100,6 +103,8 @@ sh scripts/run_shell.sh
 | `ORACLE_ONLY=1` | 验证到 oracle/轮转即停（几何检查） |
 | `UNNUM_BUNDLE=DIR` | 指定 bundle 目录（默认 `/data/local/tmp/unnumf171/bundle`） |
 | `ORACLE_DEBUG=1` | 打印每次 oracle 探测的 `s=` 原始字节 |
+| `CLEANUP_TIMING=1` | 打印 tracefs 清理各步骤耗时（调试用） |
+| `UNNUM_TCPU` / `UNNUM_SPRAY_N` / `UNNUM_SPRAY_B` / `UNNUM_RETRIES` | Oracle 参数覆盖（默认 6 / 4096 / 256 / 12） |
 
 辅助工具：
 
@@ -111,6 +116,8 @@ sh scripts/run_shell.sh
 
 ## 验证证据（`evidence/`）
 
+- `opt_live_1.log`–`opt_live_3.log`：优化后二进制在当前 live boot（KernelSU 已加载、管理器已停止）
+  完整链路 3 次 `fail_count=0`，成功段 73–109 ms（含 `CLEANUP_TIMING=1` 细分）。
 - `cleanboot_oracle.log`：干净 boot（`e4937b8a`）Shell 域 `ORACLE_ONLY=1` 运行；
   PA_BASE 跨重启保持 `0xa8000000`，自动 re-exec 2 次后命中，tracefs 清理干净。
 - `cleanboot_full.log`：干净 boot Shell 域完整链路；首次 miss 自动 re-exec 1 次后命中，
@@ -137,11 +144,12 @@ sh scripts/run_shell.sh
 ## 产物哈希（当前构建）
 
 ```
-cadbaa26be7814bb40511d6346ba07c8cc03adc083788d1dc0b00169763c51eb  out/fast769c_f171
+69db7e8b2c06bfd92f9e48d8c697eedc2bee78920257665cf3e97e057528ed56  out/fast769c_f171
 8d3c8379c3a840605a7a0a482b8bc0c243a630e010f2184684aea45394d6b530  out/calib_f171
 e302c3780b97a4f2b7b40091b08a10334a0b68340d074696daef59ac7b8b070b  out/pm_f171
 60358342f3478c443ec7655af6f8624d60f58916ff0b0926c517a6fef67c5026  out/drop_uid
 9a104e400b53f5767ffc360ccc8604b2a34d5316e1257384543e634316291f5e  bundle/kopatch
+010f6310a731e0495aed9c2bf53b12b3d3d3e3f16f69b859847a0008637cd9aa  bundle/syms_min.txt (242 entries)
 ```
 
 bundle 哈希：
@@ -159,7 +167,7 @@ f9ba11b405f9d1ebafa1058394b533191274d4715fe65b2a63ccf3ed0450320c  bundle/syms.tx
 
 - `src/fast769c_f171.c`：主链（利用 + 提权 + 门控 + 修复/清理）。
 - `src/calib_f171.c`、`src/pm_f171.c`、`src/drop_uid.c`：校准/验证/降权测试工具。
-- `bundle/`：official332 KernelSU 门控资产（manager.ko/ksud/ksuhook.ko/kopatch/syms.txt/meta）。
+- `bundle/`：official332 KernelSU 门控资产（manager.ko/ksud/ksuhook.ko/kopatch/syms.txt/syms_min.txt/meta）。
 - `Makefile`、`scripts/run_shell.sh`、`evidence/`。
 - `LICENSE`、`LICENSES/`、`NOTICE`：沿用原仓库许可与声明。
 

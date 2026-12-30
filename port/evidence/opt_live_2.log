@@ -1,0 +1,67 @@
+F769C +14us: fast769c start tid=7336 uid=2000 reexec=0 cpu=6 n=4096 b=256 retries=12
+F769C +150us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +1062us: keeper: started pid=7347
+F769C +2122us: TIMING triggers_ready
+F769C +2349us: leak obj=0xffffff89218e4000 input_buf=0xffffff89218e4050
+F769C +2373us: keeper: hold fd=7 rc=1
+F769C +2377us: TIMING leak_done
+F769C +2479us: TIMING hist_added
+F769C +2483us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +2763us: TIMING shrink
+F769C +18894us: TIMING spray_parallel
+F769C +18944us: after spray: VmPTE=[VmPTE:	  131424 kB
+V] VmRSS=[VmRSS:	    2416 kB
+R]
+F769C +22795us: TIMING grow_sprayb
+F769C +24730us: oracle HIT probe=1 attempt=0
+F769C +24735us: CHECK PASS oracle_hit
+F769C +24739us: TIMING oracle_hit
+F769C +25448us: TIMING rotate
+F769C +25770us: CHECK PASS write_round_exact
+F769C +25774us: TIMING write_round
+F769C +26356us: scan HIT map=1 idx=582 base=0x7716a00000 w=0x1010101
+F769C +26377us: CHECK PASS region_found
+F769C +26382us: TIMING scan
+F769C +26387us: hooks c_cap=0xffffffde3fa8dd70 c_set=0xffffffde3fe37cc0 s_set=0xffffffde3fbf23f4 s_cap=0xffffffde3fa868b4 slide=0x1dbfa00000 ew=0x1010101
+F769C +26392us: CHECK PASS slots_valid
+F769C +26397us: TIMING validate
+F769C +26448us: escalate capset rc=0 setresuid rc=0 uid=0 euid=0 CapEff:	0000000000000000
+F769C +26455us: CHECK PASS uid_is_0
+F769C +26460us: TIMING escalate
+F769C +31407us: GATE kopatch exit=0 out=/data/local/tmp/unnumf171/manager_patched.ko size=387983 slide=0x1dbfa00000 rel=6.6.118-android15-8-gf17133276a57-abogki518694926-4k
+F769C +31427us: GATE kopatch.log [RELEASE_OK=6.6.118-android15-8-gf17133276a57-abogki518694926-4k TRACK_THRONE=skipped flavor=kernelsu NOENFORCE=skipped flavor=kernelsu TRACEPOINT=calls=1 handler=1 TRACEPOINT_SRC=reloc HONOR_ABI=skipped PATCHED=242 MISSING=0 FALLBACK=0 VERM]
+F769C +32382us: GATE init_module(manager patched 387983 B) rc=-1 errno=17 live=1
+F769C +32453us: GATE ksuhook already live
+F769C +32731us: GATE stage ksud ok copy=0 label_rc=0 errno=0
+F769C +32781us: GATE feature_config write rc=0
+F769C +32799us: GATE skip ksud install (already installed)
+F769C +45788us: GATE stage done: kernelsu=1 ksuhook=1 ksud=1
+F769C +45802us: CHECK PASS gate_kernelsu_loaded
+F769C +45808us: TIMING gate_done
+F769C +45813us: CHECK PASS lsm_hooks_restored
+F769C +45818us: TIMING hooks_restored
+F769C +46098us: repair verify mprotect=0/0 reads=0x0/0x0/0x0/0x0
+F769C +46722us: CHECK PASS repair_verified
+F769C +46725us: TIMING repair
+F769C +48657us: CLEANUP step1_hist=1928us
+F769C +53741us: CLEANUP step2_triggers=5084us
+F769C +53849us: CLEANUP step3_enable=108us
+F769C +53866us: CLEANUP step4_delsynth=17us
+F769C +53874us: CLEANUP step5_kmalloc=8us
+F769C +63817us: CLEANUP step6_bufreset=9943us
+F769C +63827us: TIMING cleanup_done
+F769C +74348us: GATE manager not running -> skip force-stop
+F769C +95303us: enforce restore write=1 readback=[1] rc=1
+F769C +95317us: CHECK PASS enforcing_restored_1
+F769C +95336us: final buffer_size_kb=1410
+ (orig 1410)
+F769C +95350us: final trigger=[# Available triggers:
+# traceon traceoff stacktrace enable_event disable_event enable_hist disable_hist hist
+]
+F769C +95362us: final synthetic_events=[rss_stat_throttled	unsigned int mm_id; unsigned int curr; int member; long size
+suspend_resume_minimal	bool start
+]
+F769C +95456us: final modules: kernelsu=1 ksuhook=1
+F769C +95644us: keeper: release send_rc=1
+F769C +96131us: RESULT fail_count=0
+F769C +96136us: TIMING end

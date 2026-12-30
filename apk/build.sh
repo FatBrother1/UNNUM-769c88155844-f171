@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build ExprStr f171 APK (Linux; needs Android SDK 36 + JDK 17+).
-# Usage: ./build.sh   -> dist/ExprStr-f171-v4.0.apk
+# Usage: ./build.sh   -> dist/ExprStr-f171-v4.1.apk
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/opt/android-sdk}}"
@@ -56,7 +56,7 @@ cp "$WORK/librs.so" "$WORK/apk/lib/arm64-v8a/librs.so"
 "$BT/aapt2" link -o "$WORK/base.apk" \
     --manifest "$ROOT/app/AndroidManifest.xml" \
     -I "$PLATFORM" --min-sdk-version 31 --target-sdk-version 36 \
-    --version-code 6 --version-name 4.0 "$WORK/compiled_res.zip"
+    --version-code 7 --version-name 4.1 "$WORK/compiled_res.zip"
 # assemble
 cp "$WORK/base.apk" "$WORK/unsigned.apk"
 cp "$WORK/dex/classes.dex" "$WORK/classes.dex"
@@ -73,6 +73,6 @@ if [ ! -f "$KS" ]; then
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-key-alias dwroot \
     --ks-pass pass:dwroot-f171 --key-pass pass:dwroot-f171 \
-    --out "$ROOT/dist/ExprStr-f171-v4.0.apk" "$WORK/aligned.apk"
-"$BT/apksigner" verify --verbose "$ROOT/dist/ExprStr-f171-v4.0.apk" | head -8
-ls -l "$ROOT/dist/ExprStr-f171-v4.0.apk"
+    --out "$ROOT/dist/ExprStr-f171-v4.1.apk" "$WORK/aligned.apk"
+"$BT/apksigner" verify --verbose "$ROOT/dist/ExprStr-f171-v4.1.apk" | head -8
+ls -l "$ROOT/dist/ExprStr-f171-v4.1.apk"

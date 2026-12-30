@@ -1,4 +1,4 @@
-# ExprStr APK (multi-chain v4.0)
+# ExprStr APK (multi-chain v4.1)
 
 Pixel-style (KLDA) Android app with **5 selectable root chains** on HONOR Magic7 Pro PTP-AN70
 (`6.6.118-android15-8-gf17133276a57-abogki518694926-4k`). Default / priority chain:
@@ -10,7 +10,7 @@ Pixel-style (KLDA) Android app with **5 selectable root chains** on HONOR Magic7
 | expr_str · tracefs hist | Shizuku shell 域 | 直方图 expr_str 溢出写 cred/AVC → init_module 官方 332 manager.ko（全程 Enforcing，0.6s 实测） |
 | CVE-2026-97935 · tracefs UAF | Shizuku shell 域 | tracefs hist named-trigger UAF + KREAD → cred/AVC → manager.ko + ksuhook + kc_tee_guard → ksud/launcher（全程 Enforcing，真机 636ms） |
 | CVE-2026-99235 · 混合链 | Shizuku shell 域 | sched_blocked_reason 采 slide → ko_patch official331 → stage0/1/3b（ksud late-load）+ 同窗口 ksuhook/ksud install/features/launch |
-| **UNNUM-769c · 合成事件 OOB** | Shizuku shell 域 | 合成事件 `long[]` 栈字段 32 位长度回绕 → 跨页越界写 PTE → 改写 LSM capable/capset 钩子 + permissive → `capset`/`setresuid(0)` → kopatch official332 manager.ko + ksuhook + ksud install/features/launch；干净 boot 实测成功段 596ms（含自动 re-exec 约 648ms） |
+| **UNNUM-769c · 合成事件 OOB** | Shizuku shell 域 | 合成事件 `long[]` 栈字段 32 位长度回绕 → 跨页越界写 PTE → 改写 LSM capable/capset 钩子 + permissive → `capset`/`setresuid(0)` → kopatch official332 manager.ko + ksuhook + ksud install/features/launch；干净 boot 实测 v4.0 成功段 596ms（含自动 re-exec 648ms）；v4.1 优化门控/oracle 后 live-boot 成功段 73–109ms，干净 boot 预计约 0.35–0.4s |
 
 ## UI
 
@@ -34,11 +34,13 @@ Pixel-style (KLDA) Android app with **5 selectable root chains** on HONOR Magic7
   求 slide，然后 `ko_patch` + stage0/stage1/stage3b。成功判据为 stage0/1/3b PASS（与 hapt-99235 verified 一致），
   su 状态单独告警。
 - **UNNUM-769c**: `route_unnum/fast769c_f171`（MPL-2.0，移植自 `AwesomeHyper/UNNUM-769c88155844`
-  的 fast769c，见 `route_unnum/NOTICE.txt`）+ 同一 official332 bundle。Shell 脚本拷贝到
+  的 fast769c，见 `route_unnum/NOTICE.txt`）+ 同一 official332 bundle + `route_unnum/syms_min.txt`
+  （242 个 manager.ko 所需符号，输出 KO 哈希与全量 syms 一致）。Shell 脚本拷贝到
   `/data/local/tmp/unnumf171` 后以 `UNNUM_BUNDLE` 运行；引擎自动推导 slide、改 LSM 钩子提权、
   kopatch + `init_module(allow_shell=1)` + ksuhook + ksud install/features + 拉起管理器，
-  并完成钩子恢复/PTE 修复/tracefs 清理/`enforcing=1`。成功判据为退出码 0、`SU_CHECK OK` 与
-  `RESULT fail_count=0`。
+  并完成钩子恢复/PTE 修复/tracefs 清理/`enforcing=1`。v4.1 优化：精简 syms、已安装跳过
+  ksud install、单次 `feature load`、清理后再启动管理器、未运行跳过 force-stop、oracle 默认
+  N=4096/B=256 + re-exec。成功判据为退出码 0、`SU_CHECK OK` 与 `RESULT fail_count=0`。
 
 ## Requirements / caveats
 
@@ -57,7 +59,7 @@ Linux + Android SDK 36（platforms/android-36, build-tools/36.0.0）+ NDK + JDK 
 
 ```sh
 ./build.sh    # javac/d8/aapt2 + NDK 编译 DirtyWrap native + zipalign + apksigner
-# -> dist/ExprStr-f171-v4.0.apk
+# -> dist/ExprStr-f171-v4.1.apk
 ```
 
 `libs/` 内置 Shizuku API/Provider/AIDL/Shared 13.1.5 与 androidx.annotation 1.3.0。

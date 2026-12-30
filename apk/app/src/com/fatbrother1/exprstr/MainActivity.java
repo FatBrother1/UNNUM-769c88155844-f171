@@ -1509,8 +1509,8 @@ public class MainActivity extends Activity {
             extractGroup(stage, want, ".ver_99235", new File(stage, "c99235"), assets, names);
         } else if (CHAIN_UNNUM.equals(chain)) {
             extractGroup(stage, want, ".ver_unnum", new File(stage, "unnum"),
-                    new String[]{"route_unnum/fast769c_f171"},
-                    new String[]{"fast769c_f171"});
+                    new String[]{"route_unnum/fast769c_f171", "route_unnum/syms_min.txt"},
+                    new String[]{"fast769c_f171", "syms_min.txt"});
         }
         return stage;
     }
@@ -1557,8 +1557,9 @@ public class MainActivity extends Activity {
         sb.append("rm -rf \"$D\" 2>/dev/null; mkdir -p \"$D/bundle\" || exit 1\n");
         sb.append("cp -f \"$S/fast769c_f171\" \"$D/fast769c_f171\" || { echo '[!] 拷贝 fast769c_f171 失败'; exit 1; }\n");
         sb.append("cp -f \"$B/\"* \"$D/bundle/\" || { echo '[!] 拷贝 bundle 失败'; exit 1; }\n");
+        sb.append("cp -f \"$S/syms_min.txt\" \"$D/bundle/syms_min.txt\" || { echo '[!] 拷贝 syms_min 失败'; exit 1; }\n");
         sb.append("chmod 755 \"$D\" \"$D/fast769c_f171\" \"$D/bundle/kopatch\" \"$D/bundle/ksud\"\n");
-        sb.append("chmod 644 \"$D/bundle/manager.ko\" \"$D/bundle/meta\" \"$D/bundle/syms.txt\" \"$D/bundle/ksuhook.ko\"\n");
+        sb.append("chmod 644 \"$D/bundle/manager.ko\" \"$D/bundle/meta\" \"$D/bundle/syms.txt\" \"$D/bundle/syms_min.txt\" \"$D/bundle/ksuhook.ko\"\n");
         sb.append("cd \"$D\" || exit 1\n");
         sb.append("UNNUM_BUNDLE=\"$D/bundle\" ./fast769c_f171\n");
         sb.append("RC=$?\n");

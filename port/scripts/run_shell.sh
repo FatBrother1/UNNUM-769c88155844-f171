@@ -21,11 +21,11 @@ fi
 D=/data/local/tmp/unnumf171
 mkdir -p "$D/bundle" 2>/dev/null
 cp -f "$SRC/out/fast769c_f171" "$D/fast769c_f171" || exit 3
-for f in manager.ko ksud ksuhook.ko kopatch syms.txt meta; do
+for f in manager.ko ksud ksuhook.ko kopatch syms.txt syms_min.txt meta; do
     cp -f "$SRC/bundle/$f" "$D/bundle/$f" || exit 3
 done
 chmod 755 "$D/fast769c_f171" "$D/bundle/kopatch" "$D/bundle/ksud" 2>/dev/null
 chmod 644 "$D/bundle/manager.ko" "$D/bundle/ksuhook.ko" \
-          "$D/bundle/syms.txt" "$D/bundle/meta" 2>/dev/null
+          "$D/bundle/syms.txt" "$D/bundle/syms_min.txt" "$D/bundle/meta" 2>/dev/null
 cd "$D" || exit 3
 exec ./fast769c_f171 "$@"
