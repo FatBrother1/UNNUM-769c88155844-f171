@@ -1,0 +1,23 @@
+hapt-99235 bundled runtime components
+=====================================
+
+This app is a personal research front-end for the validated f171 flow. It is
+not an official HAPT release and is not intended for redistribution.
+
+- cve99235 harness: built from the f171 adaptation in
+  FatBrother1/CVE-2026-99235-f171, MPL-2.0. Original 99235 harness by
+  Aoki-Shinshi (MPL-2.0); 99163 read primitive adapted from the same author.
+- ko_patch: patcher from the CVE-2026-99491 / CVE-2026-98260 lineage
+  (MIT for the original, GPL-2.0 for the adapted versions). Supplied as a
+  prebuilt static binary for this personal device.
+- ksud: KernelSU userspace binary, GPL-3.0.
+- base-kernelsu.ko: KernelSU manager LKO, GPL-3.0; patched on-device per boot.
+- forker: small local test helper used to generate blocking call sites for
+  the sched_blocked_reason slide capture.
+- 99235-f171.profile / syms-kernelsu.txt: symbol names and link-time
+  addresses extracted from the target's own GPL kernel image.
+
+Do not redistribute the bundled binaries without their corresponding source
+and license notices. The app writes kernel memory, temporarily changes
+SELinux state and loads an unsigned module; use only on a device you own or
+are explicitly authorized to test.

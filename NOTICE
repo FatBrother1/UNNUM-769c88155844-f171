@@ -1,0 +1,19 @@
+UNNUM-769c88155844 synthetic event stack-field length-wrap OOB write research
+Copyright (c) 2026 Aoki-Shinshi
+
+HONOR PTP-AN70 f171 port (fast769c_f171), ExprStr APK integration and evidence
+Copyright (c) 2026 FatBrother1
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+Linux kernel source excerpts and kernel module ABI notes are GPL-2.0-only
+(see LICENSES/GPL-2.0-only.txt).
+
+Bundled KernelSU official332 assets in port/bundle/ and
+apk/app/assets/route/bundle/ (manager.ko, kopatch, syms.txt, ksuhook.ko,
+ksud, meta) are redistributed unmodified under GPL-2.0.
+
+The ExprStr APK in apk/ additionally bundles third-party chain assets and
+components whose licenses are documented in apk/NOTICE and apk/licenses/.

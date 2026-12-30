@@ -1,0 +1,93 @@
+F769C +17us: fast769c start tid=16869 uid=2000 reexec=0
+F769C +194us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +3264us: keeper: started pid=16892
+F769C +4145us: TIMING triggers_ready
+F769C +4669us: leak obj=0xffffff891c380000 input_buf=0xffffff891c380050
+F769C +4745us: keeper: hold fd=7 rc=1
+F769C +4765us: TIMING leak_done
+F769C +5027us: TIMING hist_added
+F769C +5041us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +5531us: TIMING shrink
+F769C +15206us: TIMING spray_parallel
+F769C +15309us: after spray: VmPTE=[VmPTE:	   65756 kB
+V] VmRSS=[VmRSS:	    2412 kB
+R]
+F769C +16117us: TIMING grow_sprayb
+F769C +19711us: oracle retry attempt=1
+F769C +21660us: oracle retry attempt=2
+F769C +23335us: oracle retry attempt=3
+F769C +25031us: oracle retry attempt=4
+F769C +27354us: oracle retry attempt=5
+F769C +28893us: oracle retry attempt=6
+F769C +30401us: oracle retry attempt=7
+F769C +32131us: oracle retry attempt=8
+F769C +34544us: oracle retry attempt=9
+F769C +36546us: oracle retry attempt=10
+F769C +38357us: oracle retry attempt=11
+F769C +43080us: cleanup: !ev failed errno=16 (re1=0 ed=0), disable_event dance
+F769C +51601us: keeper: release send_rc=1
+F769C +51696us: REEXEC oracle miss -> retry 1/3
+F769C +21us: fast769c start tid=16869 uid=2000 reexec=1
+F769C +143us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +768us: keeper: started pid=16901
+F769C +1245us: TIMING triggers_ready
+F769C +1611us: leak obj=0xffffff8a06588000 input_buf=0xffffff8a06588050
+F769C +1660us: keeper: hold fd=11 rc=1
+F769C +1688us: TIMING leak_done
+F769C +1907us: TIMING hist_added
+F769C +1920us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +2524us: TIMING shrink
+F769C +14511us: TIMING spray_parallel
+F769C +14578us: after spray: VmPTE=[VmPTE:	   65760 kB
+V] VmRSS=[VmRSS:	    2412 kB
+R]
+F769C +14987us: TIMING grow_sprayb
+F769C +16614us: oracle retry attempt=1
+F769C +18300us: oracle retry attempt=2
+F769C +19898us: oracle retry attempt=3
+F769C +21541us: oracle retry attempt=4
+F769C +25998us: oracle retry attempt=5
+F769C +26999us: oracle HIT probe=2 attempt=5
+F769C +27017us: CHECK PASS oracle_hit
+F769C +27021us: TIMING oracle_hit
+F769C +27313us: TIMING rotate
+F769C +27551us: CHECK PASS write_round_exact
+F769C +27568us: TIMING write_round
+F769C +29371us: scan HIT map=16 idx=46 base=0x6957600000 w=0x1010101
+F769C +29393us: CHECK PASS region_found
+F769C +29399us: TIMING scan
+F769C +29402us: hooks c_cap=0xffffffde3fa8dd70 c_set=0xffffffde3fe37cc0 s_set=0xffffffde3fbf23f4 s_cap=0xffffffde3fa868b4 slide=0x1dbfa00000 ew=0x1010101
+F769C +29407us: CHECK PASS slots_valid
+F769C +29413us: TIMING validate
+F769C +29472us: escalate capset rc=0 setresuid rc=0 uid=0 euid=0 CapEff:	0000000000000000
+F769C +29489us: CHECK PASS uid_is_0
+F769C +29492us: TIMING escalate
+F769C +50890us: GATE kopatch exit=0 out=/data/local/tmp/unnumf171/manager_patched.ko size=387983 slide=0x1dbfa00000 rel=6.6.118-android15-8-gf17133276a57-abogki518694926-4k
+F769C +50949us: GATE kopatch.log [RELEASE_OK=6.6.118-android15-8-gf17133276a57-abogki518694926-4k TRACK_THRONE=skipped flavor=kernelsu NOENFORCE=skipped flavor=kernelsu TRACEPOINT=calls=1 handler=1 TRACEPOINT_SRC=reloc HONOR_ABI=skipped PATCHED=242 MISSING=0 FALLBACK=0 VERM]
+F769C +316842us: GATE init_module(manager patched 387983 B) rc=0 errno=0 live=1
+F769C +323802us: GATE ksuhook init_module rc=0 errno=0 len=205548 live=1
+F769C +323820us: GATE ksuhook loaded (init_module rc=0 errno=0)
+F769C +331599us: GATE stage ksud ok label_rc=0 errno=0
+F769C +591796us: GATE stage done: kernelsu=1 ksuhook=1 ksud=1
+F769C +591822us: CHECK PASS gate_kernelsu_loaded
+F769C +591823us: TIMING gate_done
+F769C +591825us: CHECK PASS lsm_hooks_restored
+F769C +591827us: TIMING hooks_restored
+F769C +592087us: repair verify mprotect=0/0 reads=0x0/0x0/0x0/0x0
+F769C +592101us: CHECK PASS repair_verified
+F769C +592103us: TIMING repair
+F769C +595874us: TIMING cleanup_done
+F769C +596099us: enforce restore write=1 readback=[1] rc=1
+F769C +596122us: CHECK PASS enforcing_restored_1
+F769C +596132us: final buffer_size_kb=1410
+ (orig 1410)
+F769C +596140us: final trigger=[# Available triggers:
+# traceon traceoff stacktrace enable_event disable_event enable_hist disable_hist hist
+]
+F769C +596148us: final synthetic_events=[rss_stat_throttled	unsigned int mm_id; unsigned int curr; int member; long size
+suspend_resume_minimal	bool start
+]
+F769C +596211us: final modules: kernelsu=1 ksuhook=1
+F769C +596433us: keeper: release send_rc=1
+F769C +596441us: RESULT fail_count=0
+F769C +596442us: TIMING end

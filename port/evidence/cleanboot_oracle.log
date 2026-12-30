@@ -1,0 +1,82 @@
+F769C +17us: fast769c start tid=16721 uid=2000 reexec=0
+F769C +250us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +3147us: keeper: started pid=16738
+F769C +4246us: TIMING triggers_ready
+F769C +4578us: leak obj=0xffffff891c380000 input_buf=0xffffff891c380050
+F769C +4645us: keeper: hold fd=7 rc=1
+F769C +4667us: TIMING leak_done
+F769C +4948us: TIMING hist_added
+F769C +4966us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +5406us: TIMING shrink
+F769C +16402us: TIMING spray_parallel
+F769C +16506us: after spray: VmPTE=[VmPTE:	   65760 kB
+V] VmRSS=[VmRSS:	    2412 kB
+R]
+F769C +17228us: TIMING grow_sprayb
+F769C +19016us: oracle retry attempt=1
+F769C +20692us: oracle retry attempt=2
+F769C +22537us: oracle retry attempt=3
+F769C +24418us: oracle retry attempt=4
+F769C +26335us: oracle retry attempt=5
+F769C +28774us: oracle retry attempt=6
+F769C +30362us: oracle retry attempt=7
+F769C +32196us: oracle retry attempt=8
+F769C +34164us: oracle retry attempt=9
+F769C +35979us: oracle retry attempt=10
+F769C +37615us: oracle retry attempt=11
+F769C +40125us: cleanup: !ev failed errno=16 (re1=0 ed=0), disable_event dance
+F769C +48202us: keeper: release send_rc=1
+F769C +48284us: REEXEC oracle miss -> retry 1/3
+F769C +19us: fast769c start tid=16721 uid=2000 reexec=1
+F769C +130us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +726us: keeper: started pid=16747
+F769C +1164us: TIMING triggers_ready
+F769C +1501us: leak obj=0xffffff8a06588000 input_buf=0xffffff8a06588050
+F769C +1543us: keeper: hold fd=11 rc=1
+F769C +1548us: TIMING leak_done
+F769C +1780us: TIMING hist_added
+F769C +1793us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +2227us: TIMING shrink
+F769C +9729us: TIMING spray_parallel
+F769C +9783us: after spray: VmPTE=[VmPTE:	   65756 kB
+V] VmRSS=[VmRSS:	    2416 kB
+R]
+F769C +11135us: TIMING grow_sprayb
+F769C +13132us: oracle retry attempt=1
+F769C +14884us: oracle retry attempt=2
+F769C +17049us: oracle retry attempt=3
+F769C +18694us: oracle retry attempt=4
+F769C +23375us: oracle retry attempt=5
+F769C +25313us: oracle retry attempt=6
+F769C +26936us: oracle retry attempt=7
+F769C +29536us: oracle retry attempt=8
+F769C +31620us: oracle retry attempt=9
+F769C +33264us: oracle retry attempt=10
+F769C +34977us: oracle retry attempt=11
+F769C +38945us: cleanup: !ev failed errno=16 (re1=0 ed=0), disable_event dance
+F769C +46917us: keeper: release send_rc=1
+F769C +46967us: REEXEC oracle miss -> retry 2/3
+F769C +18us: fast769c start tid=16721 uid=2000 reexec=2
+F769C +133us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +753us: keeper: started pid=16756
+F769C +1184us: TIMING triggers_ready
+F769C +1580us: leak obj=0xffffff8a2a8f4000 input_buf=0xffffff8a2a8f4050
+F769C +1639us: keeper: hold fd=15 rc=1
+F769C +1644us: TIMING leak_done
+F769C +1873us: TIMING hist_added
+F769C +1885us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +2273us: TIMING shrink
+F769C +13124us: TIMING spray_parallel
+F769C +13194us: after spray: VmPTE=[VmPTE:	   65752 kB
+V] VmRSS=[VmRSS:	    2416 kB
+R]
+F769C +13671us: TIMING grow_sprayb
+F769C +14259us: oracle HIT probe=1 attempt=0
+F769C +14275us: CHECK PASS oracle_hit
+F769C +14278us: TIMING oracle_hit
+F769C +14530us: TIMING rotate
+F769C +14543us: ORACLE_ONLY: skip write round/escalate/gate (geometry validation)
+F769C +18123us: cleanup: !ev failed errno=16 (re1=0 ed=0), disable_event dance
+F769C +28143us: keeper: release send_rc=1
+F769C +28188us: RESULT fail_count=0
+F769C +28192us: TIMING end

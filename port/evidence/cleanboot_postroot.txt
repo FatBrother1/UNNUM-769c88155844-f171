@@ -1,0 +1,53 @@
+==files==
+lrwxrwxrwx 1 root shell u:object_r:adb_data_file:s0       14 2026-12-30 19:29 /data/adb/ksu/bin/ksud -> /data/adb/ksud
+lrwxrwxrwx 1 root shell u:object_r:adb_data_file:s0       14 2026-12-30 19:29 /data/adb/ksu/bin/su -> /data/adb/ksud
+-rwxr-xr-x 1 root root  u:object_r:ksu_file:s0       5427408 2026-12-30 19:29 /data/adb/ksud
+-rw-r--r-- 1 root root  u:object_r:adb_data_file:s0   205548 2026-12-30 19:29 /data/adb/ksuhook.ko
+==version==
+ksud 3.3.2 (uapi: 7)
+==ksu-install==
+==ksu-features==
+Feature 'su_compat' set to 1 (enabled)
+Feature 'kernel_umount' set to 1 (enabled)
+Feature 'selinux_hide' set to 0 (disabled)
+Feature 'adb_root' set to 0 (disabled)
+==ksu-launch==
+==error_log==
+0 /sys/kernel/tracing/error_log
+==dmesg-tail==
+[  138.977906] [2026:12:30 19:29:37](0)[1139:kworker/0:7][IO_LATENCY_SCATTER] unit:ms host0/250: 1:[1047/265/12],2:[22/0/0],3:[0/0/0],4:[0/0/0],8:[1/0/0],16:[2/0/0],32:[0/0/0],64:[0/0/0],100:[0/0/0],200:[0/0/0],300:[0/0/0],500:[0/0/0],700:[0/0/0],1000:[0/0/0],2000:[0/0/0],above[0/0/0]
+[  139.009906] [2026:12:30 19:29:37](4)print_process_pid_name: uid:10381,pid:13470,name:cc.fork.v4,port:56696
+[  139.306687] [2026:12:30 19:29:37](0)[1440:crtc_commit:205][drm] [lcdkit /I]: type = 23, count = 19, state = 1, tx_cmd = 0
+[  139.306693] [2026:12:30 19:29:37](0)[1440:crtc_commit:205][drm] [lcdkit /I]: set real mode to cur mode
+[  139.306694] [2026:12:30 19:29:37](0)[1440:crtc_commit:205][drm] [lcdkit /I]: ddic_em_pulse : 0, sequence_mode : 1, cmd_type : 39
+[  139.745896] [2026:12:30 19:29:38](1)[1096:netlink_handle][link_monitor][qoe_collect_info_cmd_process][1355]:len=8, type=32769
+[  139.745936] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb0800acc][19:29:38.042221] peach_v2: [1096:I:HDD] wlan_hdd_get_sta_stats: [LINK_ID] link_id = 1, is_mlo_link = 1
+[  139.750432] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb0815bf8][19:29:38.046716] peach_v2: [1096:I:HDD] qoe_get_channel_stats_info: chload:13, upchload: 27, channel:5220, txtime:859, rxtime:637, ontime:30563, cca:1398
+[  139.750441] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb0815cab][19:29:38.046726] peach_v2: [1096:I:HDD] hdd_get_uplink_delay: uldelay: 1, success: 159, fail: 0
+[  139.751091] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb0818d63][19:29:38.047375] peach_v2: [1096:I:HDD] wlan_hdd_get_ani: freq 5220 ani 3
+[  139.751103] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb0818e4a][19:29:38.047387] peach_v2: [1096:I:HDD] wlan_hdd_get_sta_stats: [LINK_ID] link_id = 0, is_mlo_link = 1
+[  139.754825] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb082a577][19:29:38.051110] peach_v2: [1096:I:HDD] qoe_get_channel_stats_info: chload:0, upchload: 0, channel:2412, txtime:1653, rxtime:2982, ontime:41640, cca:10785
+[  139.754830] [2026:12:30 19:29:38](1)[1096:netlink_handle][netlin][0xb082a5dc][19:29:38.051115] peach_v2: [1096:I:HDD] hdd_get_uplink_delay: uldelay: 1, success: 2, fail: 0
+[  139.754871] [2026:12:30 19:29:38](1)[1096:netlink_handle][link_monitor][pack_linkdp_send_info][1042]:tlv_base length 1272, tlv_exp length 24 
+[  139.905913] [2026:12:30 19:29:38](1)print_process_pid_name: uid:10381,pid:13470,name:cc.fork.v4,port:48452
+[  140.033887] [2026:12:30 19:29:38](4)print_process_pid_name: uid:10381,pid:13470,name:cc.fork.v4,port:56696
+[  140.137739] [2026:12:30 19:29:38](5)[17356:sh]audit: audit_lost=11909 audit_rate_limit=5 audit_backlog_limit=64
+[  140.137743] [2026:12:30 19:29:38](5)[17356:sh]audit: rate limit exceeded
+[  140.139851] [2026:12:30 19:29:38](2)[2541:wificond][wifico][0xb0f37269][19:29:38.436136] peach_v2: [2541:I:HDD] wlan_hdd_get_sta_stats: [LINK_ID] link_id = 1, is_mlo_link = 1
+[  140.139861] [2026:12:30 19:29:38](2)[2541:wificond][wifico][0xb0f37326][19:29:38.436145] peach_v2: [2541:I:HDD] wlan_hdd_get_sta_stats: [LINK_ID] link_id = 0, is_mlo_link = 1
+[  140.399978] [2026:12:30 19:29:38](4)[17370:sh]KernelSU: newfstatat su->ksud!
+[  140.399999] [2026:12:30 19:29:38](4)[17370:sh]KernelSU: faccessat su->ksud!
+[  140.400444] [2026:12:30 19:29:38](0)[17377:sh]KernelSU: sys_execve su found
+[  140.400842] [2026:12:30 19:29:38](0)[17377:3]KernelSU: ksu fd installed: 3 for pid 17377
+[  140.406296] [2026:12:30 19:29:38](0)[17377:sh]KernelSU: ksu fd released
+==mgr==
+16934
+  PID USER         NAME                        ARGS                       
+16934 u0_a476      me.weishu.kernelsu          me.weishu.kernelsu
+==tainted==
+5632
+==bad-dmesg==
+==mgr-fd==
+lrwx------ 1 root root 64 2026-12-30 19:29 6 -> anon_inode:[ksu_driver]
+==mgr-cmdline==
+me.weishu.kernelsu                                                                                 

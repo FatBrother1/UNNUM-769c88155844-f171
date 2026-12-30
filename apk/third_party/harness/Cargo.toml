@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MPL-2.0
+# Copyright (C) 2026 Aoki-Shinshi
+
+[package]
+name = "cve99235-harness"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+repository = "https://github.com/FatBrother1/CVE-2026-99235-f171"
+readme = "README.md"
+description = "CVE-2026-99235 f171 (HONOR PTP-AN70, 6.6.118-gf171) adaptation: tracefs hist field_var_hist UAF -> tracepoint static-call 8-byte writes (E/B/C/R) + external manager ksud late-load. Research harness; authorized devices only."
+
+[[bin]]
+name = "cve99235"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

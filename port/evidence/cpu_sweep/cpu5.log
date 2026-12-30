@@ -1,0 +1,23 @@
+F769C +25us: fast769c start tid=32170 uid=0
+F769C +172us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +7701us: keeper: started pid=32173
+F769C +8423us: TIMING triggers_ready
+F769C +8698us: leak obj=0xffffff88255a8000 input_buf=0xffffff88255a8050
+F769C +8721us: keeper: hold fd=7 rc=1
+F769C +8728us: TIMING leak_done
+F769C +8939us: TIMING hist_added
+F769C +8946us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +11264us: TIMING shrink
+F769C +31251us: TIMING spray_parallel
+F769C +31316us: after spray: VmPTE=[VmPTE:	   65760 kB
+V] VmRSS=[VmRSS:	    2452 kB
+R]
+F769C +39087us: TIMING grow_sprayb
+F769C +43271us: oracle retry attempt=1
+F769C +47260us: oracle retry attempt=2
+F769C +59429us: oracle retry attempt=3
+F769C +64585us: oracle retry attempt=4
+F769C +75223us: oracle retry attempt=5
+F769C +75895us: CHECK FAIL oracle_hit
+F769C +75904us: ABORT no oracle hit
+F769C +93778us: keeper: release send_rc=1

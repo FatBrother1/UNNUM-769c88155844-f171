@@ -1,0 +1,6 @@
+boot_id=6b418e41-e1ed-4a46-b54c-73311c7e2b1a
+Linux localhost 6.6.118-android15-8-gf17133276a57-abogki518694926-4k #1 SMP PREEMPT Sun May 31 12:01:53 UTC 2026 aarch64 Android
+Linux version 6.6.118-android15-8-gf17133276a57-abogki518694926-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Sun May 31 12:01:53 UTC 2026
+enforce=1
+2
+kptr=2

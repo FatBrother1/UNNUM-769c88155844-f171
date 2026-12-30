@@ -1,0 +1,28 @@
+F769C +16us: fast769c start tid=32207 uid=0
+F769C +116us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +3237us: keeper: started pid=32208
+F769C +4011us: TIMING triggers_ready
+F769C +4367us: leak obj=0xffffff882a6e8000 input_buf=0xffffff882a6e8050
+F769C +4404us: keeper: hold fd=7 rc=1
+F769C +4419us: TIMING leak_done
+F769C +4666us: TIMING hist_added
+F769C +4676us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +6364us: TIMING shrink
+F769C +20481us: TIMING spray_parallel
+F769C +20556us: after spray: VmPTE=[VmPTE:	   65760 kB
+V] VmRSS=[VmRSS:	    2460 kB
+R]
+F769C +22375us: TIMING grow_sprayb
+F769C +26710us: oracle retry attempt=1
+F769C +34432us: oracle retry attempt=2
+F769C +38506us: oracle retry attempt=3
+F769C +41749us: oracle retry attempt=4
+F769C +46527us: oracle retry attempt=5
+F769C +47247us: oracle HIT probe=2 attempt=5
+F769C +47258us: CHECK PASS oracle_hit
+F769C +47267us: TIMING oracle_hit
+F769C +47504us: TIMING rotate
+F769C +47514us: ORACLE_ONLY: skip write round/escalate/gate (geometry validation)
+F769C +53673us: keeper: release send_rc=1
+F769C +54721us: RESULT fail_count=0
+F769C +54732us: TIMING end

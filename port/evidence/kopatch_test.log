@@ -1,0 +1,9 @@
+RELEASE_OK=6.6.118-android15-8-gf17133276a57-abogki518694926-4k
+TRACK_THRONE=skipped flavor=kernelsu
+NOENFORCE=skipped flavor=kernelsu
+TRACEPOINT=calls=1 handler=1
+TRACEPOINT_SRC=reloc
+HONOR_ABI=skipped
+PATCHED=242 MISSING=0 FALLBACK=0
+VERMAGIC=6.6.118-android15-8-gf17133276a57-abogki518694926-4k SMP preempt mod_unload modversions aarch64
+PATH=./test_patched.ko

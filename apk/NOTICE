@@ -1,0 +1,16 @@
+ExprStr f171 APK (multi-chain v2.0)
+
+- expr_str engine adapted from AOKAOKA/expr_str-hist-overflow (MIT, see LICENSE).
+- DirtyWrap chain: native driver from diabl0w/DFRoot (GPL-2.0) and tiann/KernelSU v3.3.2 (GPL-2.0);
+  dfroot-android15-6.6.ko UMH patched for this package, ksu332_noforce.ko NOENFORCE patched.
+- CVE-2026-97935 chain: engine v3 / bundle from FatBrother1/CVE-2026-97935 f171 port (verified-local),
+  kc_tee_guard-f171.ko.
+- CVE-2026-99235 chain: harness derived from cve-2026-99235-f171-pub / ptp-f171 (MPL-2.0), with
+  CVE99235_COMPANION + userspace stage additions; ko_patch, official331 base-kernelsu.ko, ksud,
+  forker, grab-slide.sh, profile/syms from hapt-99235 verified runtime (see route_99235/NOTICE.txt).
+- UNNUM-769c chain: fast769c_f171 ported from AwesomeHyper/UNNUM-769c88155844 (MPL-2.0) for
+  HONOR PTP-AN70 f171 (see route_unnum/NOTICE.txt); uses the shared official332 bundle.
+- KernelSU official332 bundle assets (manager.ko, kopatch, syms.txt, ksuhook.ko, ksud, meta)
+  redistributed unmodified as bundle inputs (GPL-2.0).
+- Bundles Shizuku API/Provider/AIDL/Shared 13.1.5 and androidx.annotation 1.3.0 (Apache-2.0).
+- Ark Pixel font: OFL-1.1, see licenses/OFL-ark-pixel.txt.

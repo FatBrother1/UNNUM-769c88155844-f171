@@ -1,0 +1,4 @@
+UNNUM-769c88155844 fast769c chain ported to HONOR PTP-AN70 f171 (6.6.118).
+Upstream: AwesomeHyper/UNNUM-769c88155844 (MPL-2.0).
+Binary: fast769c_f171 (built from unnum-f171/src/fast769c_f171.c, verified on f171 clean boot).
+Uses the shared official332 KernelSU bundle at app/assets/route/bundle.

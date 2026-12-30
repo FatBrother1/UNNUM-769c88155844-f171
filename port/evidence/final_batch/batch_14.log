@@ -1,0 +1,52 @@
+F769C +16us: fast769c start tid=9542 uid=2000 reexec=0
+F769C +160us: PRECHECK ok buffer=1410 kmalloc_was=0
+F769C +3558us: keeper: started pid=9543
+F769C +4530us: TIMING triggers_ready
+F769C +4964us: leak obj=0xffffff88256bc000 input_buf=0xffffff88256bc050
+F769C +5003us: keeper: hold fd=7 rc=1
+F769C +5013us: TIMING leak_done
+F769C +5262us: TIMING hist_added
+F769C +5272us: PTE_zero=0x1600000aa370fc3 sig=0xaa370fc3
+F769C +6332us: TIMING shrink
+F769C +16675us: TIMING spray_parallel
+F769C +16738us: after spray: VmPTE=[VmPTE:	   65764 kB
+V] VmRSS=[VmRSS:	    2416 kB
+R]
+F769C +19402us: TIMING grow_sprayb
+F769C +20021us: oracle HIT probe=1 attempt=0
+F769C +20033us: CHECK PASS oracle_hit
+F769C +20041us: TIMING oracle_hit
+F769C +20285us: TIMING rotate
+F769C +20594us: CHECK PASS write_round_exact
+F769C +20604us: TIMING write_round
+F769C +22771us: scan HIT map=6 idx=1246 base=0x76b3600000 w=0x1010101
+F769C +22795us: CHECK PASS region_found
+F769C +22804us: TIMING scan
+F769C +22812us: hooks c_cap=0xffffffe8ee88dd70 c_set=0xffffffe8eec37cc0 s_set=0xffffffe8ee9f23f4 s_cap=0xffffffe8ee8868b4 slide=0x286e800000 ew=0x1010101
+F769C +22821us: CHECK PASS slots_valid
+F769C +22830us: TIMING validate
+F769C +22898us: escalate capset rc=0 setresuid rc=0 uid=0 euid=0 CapEff:	0000000000000000
+F769C +22909us: CHECK PASS uid_is_0
+F769C +22917us: TIMING escalate
+F769C +22927us: NOLOAD: skip gate (validation run, kernelsu not loaded)
+F769C +22936us: TIMING gate_done
+F769C +22944us: CHECK PASS lsm_hooks_restored
+F769C +22952us: TIMING hooks_restored
+F769C +23367us: repair verify mprotect=0/0 reads=0x0/0x0/0x0/0x0
+F769C +23378us: CHECK PASS repair_verified
+F769C +23387us: TIMING repair
+F769C +30810us: TIMING cleanup_done
+F769C +31134us: enforce restore write=1 readback=[1] rc=1
+F769C +31146us: CHECK PASS enforcing_restored_1
+F769C +31177us: final buffer_size_kb=1410
+ (orig 1410)
+F769C +31197us: final trigger=[# Available triggers:
+# traceon traceoff stacktrace enable_event disable_event enable_hist disable_hist hist
+]
+F769C +31217us: final synthetic_events=[rss_stat_throttled	unsigned int mm_id; unsigned int curr; int member; long size
+suspend_resume_minimal	bool start
+]
+F769C +31426us: final modules: kernelsu=1 ksuhook=1
+F769C +31469us: keeper: release send_rc=1
+F769C +32512us: RESULT fail_count=0
+F769C +32523us: TIMING end
